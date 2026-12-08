@@ -25,13 +25,35 @@
 # The function starts out returning -999, a placeholder that is always
 # wrong. Replace the TODO lines with your code, and keep the ret at the end.
 
-    .text
-
+    
     .globl count_passing
 count_passing:
-    # TODO: replace the next line with your code.
-    mov    $-999,%eax
-    ret
+    # Register map:
+    #   %rdi = scores   (address of the array)
+    #   %esi = n
+    #   %eax = count
+    #   %ecx = i
+    #   %edx = scores[i]
+
+    mov    $0,%eax                  
+    mov    $0,%ecx                  
+    jmp    condition       
+
+body:
+    mov    (%rdi,%rcx,4),%edx       # edx = scores[i]
+    cmp    $80,%edx                 # compare scores[i] to 80
+    jl     skip       
+    add    $1,%eax                  # count = count + 1
+skip:
+    add    $1,%ecx                  # i = i + 1
+
+condition:
+    cmp    %esi,%ecx                #
+    jl     body       
+
+    ret                             # return count (already in %eax)
+
+    .section .note.GNU-stack,"",@progbits
 
 # (This last line just tells the linker this file needs nothing special.)
     .section .note.GNU-stack,"",@progbits
