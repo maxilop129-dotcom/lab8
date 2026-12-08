@@ -22,7 +22,16 @@
 //   songs   : an array of 10 struct Songs
 //   count   : an int (how many of the 10 slots are in use)
 // ---------------------------------------------------------------------
+struct Song {
+    char title[30];
+    int seconds;
+};
 
+struct Playlist {
+    char name[30];
+    struct Song songs[10];
+    int count;
+};
 
 
 // ---------------------------------------------------------------------
@@ -38,8 +47,12 @@
 // ---------------------------------------------------------------------
 int add_song(struct Playlist *p, struct Song s) {
     // TODO: write this function.
-    (void)p; (void)s;   // delete this line when you start
-    return -999;
+    if (p->count >= 10){
+        return -1;
+    }
+    p->songs[p->count] = s;
+    p->++;
+    return 0;
 }
 
 // ---------------------------------------------------------------------
@@ -47,9 +60,11 @@ int add_song(struct Playlist *p, struct Song s) {
 // Only the first count songs are in use.
 // ---------------------------------------------------------------------
 int total_seconds(struct Playlist *p) {
-    // TODO: write this function.
-    (void)p;   // delete this line when you start
-    return -999;
+    int total = 0;
+    for (int i = 0; i < p->count; i++) {
+        total = total + p->songs[i].seconds;
+    }
+    return total;
 }
 
 // ---------------------------------------------------------------------
@@ -58,7 +73,14 @@ int total_seconds(struct Playlist *p) {
 // pointer must point to the song inside the playlist, not to a copy.
 // ---------------------------------------------------------------------
 struct Song *longest_song(struct Playlist *p) {
-    // TODO: write this function.
-    (void)p;   // delete this line when you start
-    return NULL;
+    if (p->count == 0) {
+        return NULL;
+    }
+    struct Song *longest = &p->songs[0];
+    for (int i = 1; i < p->count; i++) {
+        if (p->songs[i].seconds > longest->seconds) {
+            longest = &p->songs[i];
+        }
+    }
+    return longest;
 }
