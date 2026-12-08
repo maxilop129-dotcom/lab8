@@ -7,16 +7,24 @@
 #include "playlist.c"
 
 int main(void) {
-    // TODO (Question 1e):
-    //   1. Make a struct Playlist with a name and 0 songs. The easiest way:
-    //          struct Playlist mix = {"Study Mix"};
-    //      That sets the name, and everything you don't list (the songs
-    //      and the count) starts at 0.
-    //   2. Make three songs the same way, like
-    //          struct Song s1 = {"Red", 223};
-    //      and add each one with add_song.
-    //   3. Print the playlist's name and its total length in seconds.
-    //   4. Print the title of the longest song.
+    struct Playlist mix = {"Cudi Mix"};
+
+    struct Song s1 = {"Day 'n' Nite", 221};
+    struct Song s2 = {"Pursuit of Happiness", 295};
+    struct Song s3 = {"Mr. Rager", 291};
+
+    add_song(&mix, s1);
+    add_song(&mix, s2);
+    add_song(&mix, s3);
+
+   
+    printf("%s: %d seconds\n", mix.name, total_seconds(&mix));
+
+
+    struct Song *best = longest_song(&mix);
+    if (best != NULL) {
+        printf("Longest song: %s\n", best->title);
+    }
 
     return 0;
 }
